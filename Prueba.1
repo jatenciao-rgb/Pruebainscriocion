@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupos Culturales — Universidad de Cartagena</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a2e;--gold:#c9a84c;--gold-light:#e8d5a3;--cream:#faf7f2;--rust:#b5451b;--sage:#4a6741;--blue:#2a5fa5;--card:#ffffff;--border:#e0d8cc;--muted:#8a8070}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);min-height:100vh;color:var(--ink);
+  background-image:radial-gradient(circle at 15% 20%,rgba(201,168,76,.08) 0%,transparent 50%),
+  radial-gradient(circle at 85% 80%,rgba(74,103,65,.06) 0%,transparent 50%)}
+header{background:var(--ink);color:var(--cream);padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rust),var(--gold),var(--sage))}
+header::after{content:'𝄞 ✦ 🎭 ✦ 𝄞';position:absolute;bottom:.5rem;right:2rem;font-size:.8rem;opacity:.25;letter-spacing:4px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:.02em;margin-bottom:.3rem}
+header p{color:var(--gold-light);font-size:.85rem;font-weight:300;letter-spacing:.1em;text-transform:uppercase}
+.container{max-width:880px;margin:0 auto;padding:2rem 1rem 4rem}
+.mode-toggle{display:flex;background:var(--ink);border-radius:50px;padding:5px;gap:4px;margin:0 auto 2rem;width:fit-content;box-shadow:0 4px 20px rgba(26,26,46,.15)}
+.mode-btn{padding:.6rem 1.6rem;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .3s;letter-spacing:.04em;color:var(--gold-light);background:transparent;white-space:nowrap}
+.mode-btn.active-registro{background:var(--gold);color:var(--ink)}
+.mode-btn.active-actualizar{background:var(--blue);color:#fff}
+.mode-btn.active-retirado{background:var(--rust);color:#fff}
+.card{background:var(--card);border-radius:16px;padding:2.5rem;box-shadow:0 2px 30px rgba(26,26,46,.08);border:1px solid var(--border);animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card-registro{border-top:4px solid var(--gold)}
+.card-actualizar{border-top:4px solid var(--blue)}
+.card-retirado{border-top:4px solid var(--rust)}
+.card-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:.3rem;display:flex;align-items:center;gap:.6rem}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-gold{background:var(--gold)}.dot-blue{background:var(--blue)}.dot-rust{background:var(--rust)}
+.card-subtitle{font-size:.82rem;color:var(--muted);margin-bottom:2rem;padding-left:1.2rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:.4rem}
+label{font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+label span.req{color:var(--rust)}
+input,select{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--ink);background:var(--cream);transition:border-color .2s,box-shadow .2s;outline:none;appearance:none;text-transform:uppercase}
+input[type="email"]{text-transform:lowercase}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15);background:#fff}
+input[readonly]{background:#f0ece6;color:var(--muted);cursor:not-allowed}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a8070' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer}
+.otro-programa{display:none;margin-top:.5rem}
+.otro-programa.show{display:flex;flex-direction:column;gap:.4rem}
+.divider{display:flex;align-items:center;gap:1rem;grid-column:1/-1;margin:.2rem 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.divider span{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.search-bar{display:flex;gap:.7rem;margin-bottom:1.8rem;align-items:flex-end}
+.search-bar .field{flex:1}
+.btn-search{padding:.75rem 1.4rem;background:var(--ink);color:var(--cream);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.search-result{background:rgba(42,95,165,.06);border:1px solid rgba(42,95,165,.22);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:.85rem;display:none}
+.search-result.show{display:block}
+.search-result strong{color:var(--ink);display:block;margin-bottom:.25rem;font-size:.95rem}
+.search-result span{color:var(--muted)}
+.btn-submit{margin-top:2rem;width:100%;padding:1rem;background:var(--ink);color:var(--cream);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.btn-submit::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.btn-submit:hover::before{opacity:1}
+.btn-submit span{position:relative;z-index:1}
+.btn-registro::before{background:linear-gradient(135deg,var(--gold),var(--rust))}
+.btn-actualizar::before{background:linear-gradient(135deg,var(--blue),#1a3a6e)}
+.btn-retirado::before{background:linear-gradient(135deg,#8b2500,var(--rust))}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed}
+.loading{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:.9rem 1.1rem;font-size:.8rem;color:var(--muted);margin-top:1.5rem;line-height:1.6}
+.note strong{color:var(--ink)}.note-rust{background:rgba(181,69,27,.05);border-color:rgba(181,69,27,.25)}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--ink);color:var(--cream);padding:1rem 1.5rem;border-radius:10px;font-size:.9rem;box-shadow:0 8px 30px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .3s;z-index:999;max-width:340px;border-left:4px solid var(--gold)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error{border-left-color:var(--rust)}
+.toast.info{border-left-color:var(--blue)}
+.toast.ok{border-left-color:var(--sage)}
+@media(max-width:620px){
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:1}
+  .card{padding:1.4rem}
+  .mode-btn{padding:.55rem 1rem;font-size:.78rem}
+  .search-bar{flex-direction:column}
+  .btn-search{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grupos Culturales</h1>
+  <p>Universidad de Cartagena — Sistema de Registro de Estudiantes</p>
+</header>
+
+<div class="container">
+  <div class="mode-toggle">
+    <button class="mode-btn active-registro" id="btn-registro" onclick="setMode('registro')">✦ REGISTRO</button>
+    <button class="mode-btn" id="btn-actualizar" onclick="setMode('actualizar')">✦ ACTUALIZAR</button>
+    <button class="mode-btn" id="btn-retirado" onclick="setMode('retirado')">✦ RETIRADO</button>
+  </div>
+
+  <!-- ══════════════════ REGISTRO ══════════════════ -->
+  <div id="panel-registro" class="card card-registro">
+    <div class="card-title"><span class="dot dot-gold"></span>REGISTRAR NUEVO ESTUDIANTE</div>
+    <p class="card-subtitle">COMPLETE TODOS LOS CAMPOS REQUERIDOS.</p>
+    <div class="form-grid">
+      <div class="field"><label>N° DE REGISTRO</label><input type="text" id="reg-numero" readonly placeholder="ASIGNADO AUTOMÁTICAMENTE"></div>
+      <div class="field"></div>
+      <div class="divider"><span>UBICACIÓN</span></div>
+      <div class="field"><label>LUGAR / SEDE <span class="req">*</span></label>
+        <select id="reg-sede" onchange="filtrarGrupos('reg')" required><option value="">— SELECCIONE LA SEDE —</option></select>
+      </div>
+      <div class="field"><label>GRUPO CULTURAL <span class="req">*</span></label>
+        <select id="reg-grupo" required><option value="">— SELECCIONE EL GRUPO —</option></select>
+      </div>
+      <div class="divider"><span>DATOS PERSONALES</span></div>
+      <div class="field"><label>APELLIDOS <span class="req">*</span></label><input type="text" id="reg-apellidos" placeholder="EJ. GARCÍA LÓPEZ"></div>
+      <div class="field"><label>NOMBRE <span class="req">*</span></label><input type="text" id="reg-nombre" placeholder="EJ. MARÍA FERNANDA"></div>
+      <div class="field"><label>CÓDIGO ESTUDIANTIL <span class="req">*</span></label><input type="text" id="reg-codigo" placeholder="EJ. 0123456"></div>
+      <div class="field"><label>DOC. DE IDENTIDAD <span class="req">*</span></label><input type="text" id="reg-documento" placeholder="EJ. 1234567890"></div>
+      <div class="field"><label>EMAIL INSTITUCIONAL <span class="req">*</span></label><input type="email" id="reg-email" placeholder="correo@unicartagena.edu.co"></div>
+      <div class="field"><label>NÚMERO DE CONTACTO</label><input type="tel" id="reg-contacto" placeholder="EJ. 300 123 4567"></div>
+      <div class="divider"><span>INFORMACIÓN ACADÉMICA</span></div>
+      <div class="field full"><label>PROGRAMA / DEPENDENCIA <span class="req">*</span></label>
+        <select id="reg-programa" onchange="toggleOtro('reg')" required><option value="">— SELECCIONE EL PROGRAMA —</option></select>
+        <div class="otro-programa" id="reg-otro-wrap">
+          <label>ESPECIFIQUE EL PROGRAMA <span class="req">*</span></label>
+          <input type="text" id="reg-otro-programa" placeholder="NOMBRE DEL PROGRAMA...">
+        </div>
+      </div>
+      <div class="field"><label>PROMEDIO ACUMULADO</label><input type="text" id="reg-promedio" placeholder="EJ. 3.8"></div>
+      <div class="field"><label>SEMESTRE ACTUAL MATRICULADO</label>
+        <select id="reg-semestre">
+          <option value="">— SELECCIONE —</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option><option>11</option><option>12</option>
+          <option>EGRESADO</option>
+        </select>
+      </div>
+      <div class="field full"><label>CARGO / VINCULACIÓN ACTUAL</label>
+        <select id="reg-cargo">
+          <option value="">— SELECCIONE —</option>
+          <option>ESTUDIANTE</option><option>MONITOR</option><option>EGRESADO</option>
+          <option>ADMINISTRATIVO</option><option>DOCENTE</option><option>EMPLEADO</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit btn-registro" id="btn-reg-submit" onclick="submitRegistro()">
+      <span>REGISTRAR ESTUDIANTE →</span>
+    </button>
+    <div class="note"><strong>ℹ️ NOTA:</strong> EL ESTUDIANTE SE AÑADIRÁ A LA HOJA DE SU GRUPO Y A "TODOS LOS ESTUDIANTES" AUTOMÁTICAMENTE.</div>
+  </div>
+
+  <!-- ══════════════════ ACTUALIZAR ══════════════════ -->
+  <div id="panel-actualizar" class="card card-actualizar" style="display:none">
+    <div class="card-title"><span class="dot dot-blue"></span>ACTUALIZAR REGISTRO</div>
+    <p class="card-subtitle">BUSCA AL ESTUDIANTE PARA CARGAR SUS DATOS Y CORREGIR CUALQUIER CAMPO.</p>
+    <div class="search-bar">
+      <div class="field"><label>BUSCAR POR N°, DOCUMENTO, NOMBRE O APELLIDO</label>
+        <input type="text" id="act-busqueda" placeholder="ESCRIBE AQUÍ..." onkeydown="if(event.key==='Enter') buscarEstudiante('act')">
+      </div>
+      <button class="btn-search" onclick="buscarEstudiante('act')">🔍 BUSCAR</button>
+    </div>
+    <div class="search-result" id="act-resultado">
+      <strong id="act-resultado-nombre"></strong>
+      <span id="act-resultado-info"></span>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>N° DE REGISTRO</label><input type="text" id="act-numero" readonly></div>
+      <div class="field"></div>
+      <div class="divider"><span>UBICACIÓN</span></div>
+      <div class="field"><label>LUGAR / SEDE <span class="req">*</span></label>
+        <select id="act-sede" onchange="filtrarGrupos('act')" required><option value="">— SELECCIONE LA SEDE —</option></select>
+      </div>
+      <div class="field"><label>GRUPO CULTURAL <span class="req">*</span></label>
+        <select id="act-grupo" required><option value="">— SELECCIONE EL GRUPO —</option></select>
+      </div>
+      <div class="divider"><span>DATOS PERSONALES</span></div>
+      <div class="field"><label>APELLIDOS <span class="req">*</span></label><input type="text" id="act-apellidos"></div>
+      <div class="field"><label>NOMBRE <span class="req">*</span></label><input type="text" id="act-nombre"></div>
+      <div class="field"><label>CÓDIGO ESTUDIANTIL</label><input type="text" id="act-codigo"></div>
+      <div class="field"><label>DOC. DE IDENTIDAD <span class="req">*</span></label><input type="text" id="act-documento"></div>
+      <div class="field"><label>EMAIL INSTITUCIONAL</label><input type="email" id="act-email"></div>
+      <div class="field"><label>NÚMERO DE CONTACTO</label><input type="tel" id="act-contacto"></div>
+      <div class="divider"><span>INFORMACIÓN ACADÉMICA</span></div>
+      <div class="field full"><label>PROGRAMA / DEPENDENCIA</label>
+        <select id="act-programa" onchange="toggleOtro('act')"><option value="">— SELECCIONE EL PROGRAMA —</option></select>
+        <div class="otro-programa" id="act-otro-wrap">
+          <label>ESPECIFIQUE EL PROGRAMA</label>
+          <input type="text" id="act-otro-programa" placeholder="NOMBRE DEL PROGRAMA...">
+        </div>
+      </div>
+      <div class="field"><label>PROMEDIO ACUMULADO</label><input type="text" id="act-promedio"></div>
+      <div class="field"><label>SEMESTRE ACTUAL MATRICULADO</label>
+        <select id="act-semestre">
+          <option value="">— SELECCIONE —</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option><option>11</option><option>12</option>
+          <option>EGRESADO</option>
+        </select>
+      </div>
+      <div class="field full"><label>CARGO / VINCULACIÓN ACTUAL</label>
+        <select id="act-cargo">
+          <option value="">— SELECCIONE —</option>
+          <option>ESTUDIANTE</option><option>MONITOR</option><option>EGRESADO</option>
+          <option>ADMINISTRATIVO</option><option>DOCENTE</option><option>EMPLEADO</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit btn-actualizar" id="btn-act-submit" onclick="submitActualizar()">
+      <span>GUARDAR CAMBIOS →</span>
+    </button>
+    <div class="note"><strong>ℹ️ NOTA:</strong> LOS CAMBIOS SE ACTUALIZARÁN EN LA HOJA DEL GRUPO Y EN "TODOS LOS ESTUDIANTES".</div>
+  </div>
+
+  <!-- ══════════════════ RETIRADO ══════════════════ -->
+  <div id="panel-retirado" class="card card-retirado" style="display:none">
+    <div class="card-title"><span class="dot dot-rust"></span>REGISTRAR RETIRO DE ESTUDIANTE</div>
+    <p class="card-subtitle">BUSCA AL ESTUDIANTE PARA RETIRARLO. QUEDARÁ EN EL HISTORIAL DE RETIRADOS.</p>
+    <div class="search-bar">
+      <div class="field"><label>BUSCAR POR N°, DOCUMENTO, NOMBRE O APELLIDO</label>
+        <input type="text" id="ret-busqueda" placeholder="ESCRIBE AQUÍ..." onkeydown="if(event.key==='Enter') buscarEstudiante('ret')">
+      </div>
+      <button class="btn-search" onclick="buscarEstudiante('ret')">🔍 BUSCAR</button>
+    </div>
+    <div class="search-result" id="ret-resultado">
+      <strong id="ret-resultado-nombre"></strong>
+      <span id="ret-resultado-info"></span>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>N° DE REGISTRO</label><input type="text" id="ret-numero" readonly></div>
+      <div class="field"><label>DOC. DE IDENTIDAD</label><input type="text" id="ret-documento" readonly></div>
+      <div class="field"><label>APELLIDOS</label><input type="text" id="ret-apellidos" readonly></div>
+      <div class="field"><label>NOMBRE</label><input type="text" id="ret-nombre" readonly></div>
+      <div class="field"><label>SEDE</label><input type="text" id="ret-sede" readonly></div>
+      <div class="field"><label>GRUPO CULTURAL</label><input type="text" id="ret-grupo" readonly></div>
+      <div class="divider"><span>MOTIVO DE RETIRO</span></div>
+      <div class="field full"><label>MOTIVO <span class="req">*</span></label>
+        <select id="ret-motivo">
+          <option value="">— SELECCIONE EL MOTIVO —</option>
+          <option>RETIRO VOLUNTARIO</option>
+          <option>GRADUACIÓN / EGRESO</option>
+          <option>BAJO RENDIMIENTO ACADÉMICO</option>
+          <option>TRANSFERENCIA A OTRO GRUPO</option>
+          <option>INCUMPLIMIENTO DE NORMAS</option>
+          <option>OTRO</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit btn-retirado" id="btn-ret-submit" onclick="submitRetirado()">
+      <span>CONFIRMAR RETIRO →</span>
+    </button>
+    <div class="note note-rust"><strong>⚠️ IMPORTANTE:</strong> EL ESTUDIANTE SERÁ ELIMINADO DE SU GRUPO Y DE "TODOS LOS ESTUDIANTES", Y PASARÁ AL <strong>HISTORIAL DE RETIRADOS</strong>.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// IMPORTANTE: Pega aquí la URL de tu Apps Script
+// ══════════════════════════════════════════════
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxpfDRHZ0nfosuz8Jo3n5DAJ8qOkzByT8X5jOfUxZ53TwATMeUgkt2fgdmMcdsfTNoD/exec';
+
+const GRUPOS_POR_SEDE = {
+  "Cartagena": [
+    "BANDA SABANERA 6 OCTUBRE","CINE CLUB BABEL","CINE CLUB COMITÉ DE CINE",
+    "CINE CLUB LA FACULTAD DE MEDICINA","CINE CLUB SENDAI",
+    "CLUB DE LAS ARTES (PINTURA- DIBUJO - ACUARELA- FOTOGRAFIA- MANUALIDADES- DISEÑO ARTISTICO - TALLER CANVA ARTES PLASTICAS ENTRE OTROS)",
+    "CLUB DE LECTURA Y ESCRITURA CLIO","CORAL SOCIETAS","CORO SAN AGUSTIN",
+    "DANZAS URBANAS Y MODERNAS BASE","DANZAS URBANAS Y MODERNAS SEMILLERO",
+    "DANZAS Y MUSICA FOLCLORICAS DE LA UDEC",
+    "CORINCHE - MÚSICA FOLCLÓRICA CON ÉNFASIS EN FLAUTA MILLO",
+    "GRUPO CULTURAL MULTIMEDIA ECLÉCTICA",
+    "GRUPO DE DANZAS INTERNACIONALES Y CONTEMPORÁNEA",
+    "GRUPO DE GAITA, MARACA Y TAMBÓ (TAMBORES Y GAITAS MUSICA FOLKLORICA TRADICIONAL)",
+    "GRUPO DE PORRISMO","GRUPO TEATRO UTOPÍA","GRUPO VALLENATO UdeC",
+    "ORQUESTA TROPICAL UDC","TALLER SALSA Y CHAMPETA",
+    "TEATRO ESTUDIO UNIVERSIDAD DE CARTAGENA - TEUC"
+  ],
+  "Centro Tutorial Cereté": [
+    "GRUPO DE DANZA CÓRDOBA Y SU FOLCLOR - CERETÉ",
+    "GRUPO SON FUSIÓN UDEC - CERETÉ"
+  ],
+  "Centro Tutorial Carmen de Bolívar": [
+    "DANZA MONTEMARIANA UDC - CENTRO TUTORIAL EL CARMEN DE BOLÍVAR",
+    "GRUPO MUSICAL FUSIÓN MONTEMARIANA - CENTRO TUTORIAL EL CARMEN",
+    "GRUPO DE TEATRO CENTRO TUTORIAL EL CARMEN"
+  ],
+  "Centro Tutorial Mompox": [
+    "GRUPO DE DANZAS REVOLCÓN CARIBE - MOMPOX",
+    "GRUPO DE PINTURA, FOTOGRAFÍA Y DISEÑO KARIGUAÑO ART - CENTRO TUTORIAL MOMPOX",
+    "GRUPO DE VALLENATO - MOMPOX"
+  ],
+  "Centro Tutorial San Juan Nepomuceno": [
+    "GRUPO DE DANZA \"AFROCARIBE\" - SAN JUAN NEPOMUCENO",
+    "GRUPO VALLENATO SON CARIBE UdC - SAN JUAN NEPOMUCENO",
+    "GRUPO DE TEATRO \"NEFELIBATA\" - SAN JUAN NEPOMUCENO",
+    "GRUPO DE GAITA Y TAMBÓ UDC - SAN JUAN NEPOMUCENO"
+  ],
+  "Centro Tutorial Lorica": [
+    "DANZA RITMOS DEL SINÚ - LORICA",
+    "GRUPO VALLENATO LORICA"
+  ],
+  "Centro Tutorial Magangué": [
+    "CINE CLUB SÉPTIMO ARTE - CENTRO TUTORIAL MAGANGUÉ",
+    "GRUPO DE DANZA - CENTRO TUTORIAL MAGANGUÉ",
+    "COMPARSA ALEGRÍA UNIVERSITARIA - CENTRO TUTORIAL MAGANGUÉ"
+  ]
+};
+
+const PROGRAMAS = [
+  "ADMINISTRACIÓN AGROINDUSTRIAL","ADMINISTRACION DE EMPRESAS DISTANCIA - CARTAGENA",
+  "ADMINISTRACION DE EMPRESAS DISTANCIA - CERETÉ","ADMINISTRACION DE EMPRESAS DISTANCIA - LORICA",
+  "ADMINISTRACION DE EMPRESAS DISTANCIA - MAGANGUE","ADMINISTRACION DE EMPRESAS DISTANCIA - MOMPOX",
+  "ADMINISTRACION DE EMPRESAS DISTANCIA - SAN JUAN NEPOMUCENO","ADMINISTRACION DE EMPRESAS DIURNA",
+  "ADMINISTRACION DE EMPRESAS NOCTURNA","ADMINISTRACION DE EMPRESAS TURISTICA Y HOTELERA",
+  "ADMINISTRACION DE SERVICIOS DE SALUD - CARMEN DE BOLIVAR","ADMINISTRACION DE SERVICIOS DE SALUD - CARTAGENA",
+  "ADMINISTRACION DE SERVICIOS DE SALUD - CERETÉ","ADMINISTRACION DE SERVICIOS DE SALUD - LORICA",
+  "ADMINISTRACION DE SERVICIOS DE SALUD - MAGANGUÉ","ADMINISTRACION DE SERVICIOS DE SALUD - MOMPOX",
+  "ADMINISTRACION DE SERVICIOS DE SALUD - SAN JUAN NEPOMUCENO","ADMINISTRACION FINANCIERA - CARMEN DE BOLIVAR",
+  "ADMINISTRACION FINANCIERA - CARTAGENA","ADMINISTRACION FINANCIERA - CERETÉ",
+  "ADMINISTRACION FINANCIERA - LORICA","ADMINISTRACION FINANCIERA - MAGANGUÉ",
+  "ADMINISTRACION FINANCIERA - SAN JUAN NEPOMUCENO","ADMINISTRACION INDUSTRIAL",
+  "ADMINISTRACION PUBLICA - CARTAGENA","BIOLOGIA","COMUNICACION SOCIAL",
+  "CONTADURIA PUBLICA DIURNA","CONTADURIA PUBLICA NOCTURNA","DERECHO",
+  "DIPLOMADO EN INTELIGENCIA ARTIFICIAL APLICADA","DIPLOMADO FORMACIÓN PEDAGÓGICA",
+  "DOCTORADO EN ADMINISTRACIÓN","DOCTORADO EN AMBIENTE Y DESARROLLO SOSTENIBLE",
+  "DOCTORADO EN CIENCIAS","DOCTORADO EN CIENCIAS DE LA EDUCACIÓN",
+  "DOCTORADO EN CIENCIAS FARMACÉUTICAS","DOCTORADO EN CIENCIAS FÍSICAS",
+  "DOCTORADO EN INGENIERÍA","DOCTORADO EN INNOVACIÓN EDUCATIVA Y CULTURA DIGITAL",
+  "DOCTORADO EN MEDICINA TROPICAL","DOCTORADO EN TOXICOLOGÍA AMBIENTAL","ECONOMIA","ENFERMERIA",
+  "ESPECIALIZACIÓN EN ANESTESIOLOGÍA","ESPECIALIZACIÓN EN CIRUGÍA GENERAL",
+  "ESPECIALIZACIÓN EN DERECHO PENAL","ESPECIALIZACIÓN EN DERECHOS HUMANOS",
+  "ESPECIALIZACIÓN EN DERMATOLOGÍA","ESPECIALIZACIÓN EN DIDÁCTICA Y TIC",
+  "ESPECIALIZACIÓN EN ENDOCRINOLOGÍA","ESPECIALIZACIÓN EN ENFERMERÍA NEONATAL",
+  "ESPECIALIZACIÓN EN ESTOMATOLOGÍA Y CIRUGÍA ORAL","ESPECIALIZACIÓN EN ESTRUCTURAS",
+  "ESPECIALIZACION EN FINANZAS","ESPECIALIZACIÓN EN FÍSICA APLICADA Y COMPUTACIONAL",
+  "ESPECIALIZACIÓN EN GASTROENTEROLOGÍA",
+  "ESPECIALIZACIÓN EN GERENCIA DE LA SEGURIDAD Y SALUD EN EL TRABAJO",
+  "ESPECIALIZACIÓN EN GERENCIA DE PROYECTOS DE CONSTRUCCIÓN",
+  "ESPECIALIZACIÓN EN GESTIÓN DE LA CALIDAD Y AUDITORÍA EN SALUD",
+  "ESPECIALIZACION EN GESTION DEL RIESGO LABORAL","ESPECIALIZACIÓN EN GESTIÓN GERENCIAL",
+  "ESPECIALIZACIÓN EN GINECOLOGÍA Y OBSTETRICIA",
+  "ESPECIALIZACIÓN EN INGENIERÍA DE AGUA POTABLE Y SANEAMIENTO BÁSICO",
+  "ESPECIALIZACIÓN EN INGENIERÍA DE VÍAS TERRESTRES","ESPECIALIZACIÓN EN MATEMÁTICAS AVANZADAS",
+  "ESPECIALIZACIÓN EN MEDICINA CLÍNICA Y CUIDADO INTENSIVO","ESPECIALIZACIÓN EN MEDICINA INTERNA",
+  "ESPECIALIZACIÓN EN NEUROCIRUGÍA","ESPECIALIZACIÓN EN ODONTOPEDIATRÍA Y ORTOPEDIA MAXILAR",
+  "ESPECIALIZACIÓN EN ORTODONCIA","ESPECIALIZACIÓN EN ORTOPEDIA Y TRAUMATOLOGÍA",
+  "ESPECIALIZACIÓN EN OTORRINOLARINGOLOGÍA","ESPECIALIZACIÓN EN PATOLOGÍA",
+  "ESPECIALIZACIÓN EN PEDIATRÍA","ESPECIALIZACIÓN EN PSIQUIATRÍA",
+  "ESPECIALIZACIÓN EN RADIOLOGÍA E IMÁGENES DIAGNÓSTICAS",
+  "ESPECIALIZACIÓN EN SALUD FAMILIAR Y COMUNITARIA","ESPECIALIZACIÓN EN UROLOGÍA",
+  "FILOSOFIA","HISTORIA","INGENIERIA CIVIL","INGENIERIA DE ALIMENTOS","INGENIERIA DE SISTEMAS",
+  "INGENIERÍA DE SOFTWARE - CARMEN DE BOLIVAR","INGENIERÍA DE SOFTWARE - CARTAGENA",
+  "INGENIERÍA DE SOFTWARE - CERETÉ","INGENIERÍA DE SOFTWARE - LORICA",
+  "INGENIERÍA DE SOFTWARE - MAGANGUÉ","INGENIERÍA DE SOFTWARE - MOMPOX",
+  "INGENIERÍA DE SOFTWARE - SAN JUAN NEPOMUCENO","INGENIERIA QUIMICA",
+  "LICENCIATURA EN EDUCACION CON ENFASIS EN CIENCIAS SOCIALES Y AMBIENTALES",
+  "LICENCIATURA EN EDUCACION INFANTIL","LINGUISTICA Y LITERATURA",
+  "MAESTRÍA EN BIOQUÍMICA","MAESTRÍA EN CIENCIAS AMBIENTALES","MAESTRÍA EN CIENCIAS FARMACÉUTICAS",
+  "MAESTRÍA EN CIENCIAS FÍSICAS","MAESTRIA EN CONFLICTO SOCIAL Y CONSTRUCCION DE PAZ",
+  "MAESTRÍA EN DERECHO","MAESTRÍA EN DERECHO PENAL","MAESTRÍA EN EDUCACIÓN",
+  "MAESTRIA EN EDUCACION AMBIENTAL Y DESARROLLO LOCAL",
+  "MAESTRIA EN EDUCACION CON ENFASIS EN CIENCIAS EXACTAS, NATURALES Y DEL LENGUAJE",
+  "MAESTRÍA EN ENFERMERÍA","MAESTRIA EN ENFERMERIA EN SALUD MENTAL",
+  "MAESTRÍA EN FAMILIAS Y GÉNERO","MAESTRÍA EN FARMACIA ASISTENCIAL","MAESTRÍA EN FARMACOLOGÍA",
+  "MAESTRÍA EN GERENCIA","MAESTRÍA EN GESTIÓN INTEGRAL DE LA SEGURIDAD Y SALUD EN EL TRABAJO",
+  "MAESTRÍA EN HUMANIDADES CONTEMPORÁNEAS","MAESTRÍA EN INGENIERÍA AMBIENTAL",
+  "MAESTRÍA EN INGENIERÍA CIVIL","MAESTRÍA EN INGENIERÍA DE ALIMENTOS",
+  "MAESTRIA EN INGENIERIA QUIMICA","MAESTRÍA EN LENGUAS EXTRANJERAS APLICADAS",
+  "MAESTRÍA EN MATEMÁTICAS","MAESTRÍA EN MICROBIOLOGÍA","MAESTRÍA EN QUÍMICA",
+  "MAESTRÍA EN RECURSOS DIGITALES APLICADOS A LA EDUCACIÓN",
+  "MAESTRIA EN SALUD SEXUAL Y REPRODUCTIVA","MAESTRÍA EN TOXICOLOGÍA","MATEMATICAS",
+  "MEDICINA","ODONTOLOGIA","PROFESIONAL UNIVERSITARIO EN LENGUAS EXTRANJERAS",
+  "PROFESIONAL UNIVERSITARIO EN LENGUAS EXTRANJERAS - MAGANGUE","QUIMICA","QUIMICA FARMACEUTICA",
+  "SEGURIDAD Y SALUD EN EL TRABAJO - CARTAGENA","SEGURIDAD Y SALUD EN EL TRABAJO - LORICA",
+  "SEGURIDAD Y SALUD EN EL TRABAJO - CARMEN DE BOLIVAR",
+  "SEGURIDAD Y SALUD EN EL TRABAJO - MAGANGUE",
+  "TALLER PRÁCTICAS TÉCNICAS DE TRADUCCIÓN",
+  "TECNICA PROFESIONAL EN OPERACION DE PROCESOS PETROQUIMICOS",
+  "TECNICA PROFESIONAL EN PROCESOS DE GESTION PUBLICA - MAGANGUÉ",
+  "TECNICA PROFESIONAL EN PROCESOS DE GESTION PUBLICA - CARTAGENA",
+  "TECNICA PROFESIONAL EN PROCESOS METROLOGICOS",
+  "TECNICO PROFESIONAL EN OPERACION TURISTICA - CARTAGENA",
+  "TECNICO PROFESIONAL EN OPERACION TURISTICA - SAN JUAN NEPOMUCENO",
+  "TECNOLOGÍA AGROINDUSTRIAL - MAGANGUE","TECNOLOGIA EN GESTION PUBLICA - CARTAGENA",
+  "TECNOLOGIA EN GESTION PUBLICA - CERETÉ","TECNOLOGIA EN GESTION PUBLICA - MAGANGUE",
+  "TECNOLOGIA EN GESTION TURISTICA - CARTAGENA","TECNOLOGÍA EN METROLOGÍA INDUSTRIAL",
+  "TECNOLOGIA EN PROCESOS INDUSTRIALES POR CICLOS PROPEDÉUTICOS",
+  "TRABAJO SOCIAL","TRABAJO SOCIAL - SAN JUAN NEPOMUCENO",
+  "OTRO (ESPECIFIQUE CUAL)"
+];
+
+// ══════════════════════════════════════════════
+// INICIALIZACIÓN
+// ══════════════════════════════════════════════
+window.onload = function() {
+  poblarSedes(['reg-sede','act-sede']);
+  poblarProgramas(['reg-programa','act-programa']);
+};
+
+function poblarSedes(ids) {
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    Object.keys(GRUPOS_POR_SEDE).forEach(sede => {
+      const opt = document.createElement('option');
+      opt.value = sede; opt.textContent = sede; sel.appendChild(opt);
+    });
+  });
+}
+
+function poblarProgramas(ids) {
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    PROGRAMAS.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p; opt.textContent = p; sel.appendChild(opt);
+    });
+  });
+}
+
+function setMode(mode) {
+  ['registro','actualizar','retirado'].forEach(m => {
+    document.getElementById('panel-'+m).style.display = m===mode ? 'block' : 'none';
+    document.getElementById('btn-'+m).className = 'mode-btn'+(m===mode?' active-'+m:'');
+  });
+}
+
+function filtrarGrupos(prefix) {
+  const sede = document.getElementById(prefix+'-sede').value;
+  const gSel = document.getElementById(prefix+'-grupo');
+  gSel.innerHTML = '';
+  if (!sede) { gSel.innerHTML='<option value="">— SELECCIONE EL GRUPO —</option>'; return; }
+  gSel.innerHTML = '<option value="">— SELECCIONE EL GRUPO —</option>';
+  (GRUPOS_POR_SEDE[sede]||[]).forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g; gSel.appendChild(opt);
+  });
+}
+
+function toggleOtro(prefix) {
+  const sel  = document.getElementById(prefix+'-programa');
+  const wrap = document.getElementById(prefix+'-otro-wrap');
+  const inp  = document.getElementById(prefix+'-otro-programa');
+  if (sel.value === 'OTRO (ESPECIFIQUE CUAL)') {
+    wrap.classList.add('show'); inp.focus();
+  } else {
+    wrap.classList.remove('show'); inp.value = '';
+  }
+}
+
+function getProgramaValue(prefix) {
+  const sel = document.getElementById(prefix+'-programa');
+  if (sel.value === 'OTRO (ESPECIFIQUE CUAL)')
+    return document.getElementById(prefix+'-otro-programa').value.trim().toUpperCase();
+  return sel.value;
+}
+
+function may(v) { return v ? v.toUpperCase() : ''; }
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show'+(type?' '+type:'');
+  setTimeout(() => t.className='toast', 4500);
+}
+
+function setSelectVal(id, val) {
+  const sel = document.getElementById(id);
+  if (!sel||!val) return;
+  for (let o of sel.options) { if (o.value===val){ sel.value=val; return; } }
+}
+
+function setBtnLoading(id, loading) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  if (loading) {
+    b.disabled = true;
+    b.innerHTML = "<span><span class='loading'></span>PROCESANDO...</span>";
+  } else {
+    b.disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════════
+// ENVÍO AL APPS SCRIPT — fetch POST
+// El SCRIPT_URL es la misma URL del sidebar
+// ══════════════════════════════════════════════
+function enviarDatos(data, onSuccess) {
+  if (!SCRIPT_URL || SCRIPT_URL === 'TU_URL_AQUI') {
+    showToast('⚠️ Configura la URL del script en el HTML.', 'error'); return;
+  }
+
+  const btnMap = { registro:'btn-reg-submit', actualizar:'btn-act-submit', retirado:'btn-ret-submit' };
+  setBtnLoading(btnMap[data.accion], true);
+  showToast('ENVIANDO...', 'info');
+
+  fetch(SCRIPT_URL, {
+    method:  'POST',
+    body:    JSON.stringify(data),
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+  })
+  .then(r => r.json())
+  .then(res => {
+    setBtnLoading(btnMap[data.accion], false);
+    if (res.status === 'ok') { onSuccess && onSuccess(res); }
+    else { showToast('ERROR: ' + (res.message || 'ALGO SALIÓ MAL'), 'error'); }
+  })
+  .catch(() => {
+    setBtnLoading(btnMap[data.accion], false);
+    showToast('NO SE PUDO CONECTAR CON GOOGLE SHEETS.', 'error');
+  });
+}
+
+// ══════════════════════════════════════════════
+// SUBMIT REGISTRO
+// ══════════════════════════════════════════════
+function submitRegistro() {
+  const sede      = document.getElementById('reg-sede').value;
+  const grupo     = document.getElementById('reg-grupo').value;
+  const apellidos = may(document.getElementById('reg-apellidos').value.trim());
+  const nombre    = may(document.getElementById('reg-nombre').value.trim());
+  const codigo    = document.getElementById('reg-codigo').value.trim();
+  const documento = document.getElementById('reg-documento').value.trim();
+  const email     = document.getElementById('reg-email').value.trim();
+  const programa  = getProgramaValue('reg');
+
+  if (!sede||!grupo||!apellidos||!nombre||!codigo||!documento||!email||!programa) {
+    showToast('COMPLETA TODOS LOS CAMPOS OBLIGATORIOS (*)', 'error'); return;
+  }
+
+  enviarDatos({
+    accion: 'registro',
+    sede:      may(sede),
+    grupo:     may(grupo),
+    apellidos, nombre, codigo, documento,
+    programa:  may(programa),
+    promedio:  document.getElementById('reg-promedio').value.trim(),
+    semestre:  document.getElementById('reg-semestre').value,
+    cargo:     may(document.getElementById('reg-cargo').value),
+    email,
+    contacto:  document.getElementById('reg-contacto').value.trim()
+  }, res => {
+    document.getElementById('reg-numero').value = res.numero || '';
+    showToast(`✓ ${nombre} ${apellidos} REGISTRADO EN "${grupo}"`, 'ok');
+    resetPanel('reg');
+    const nb = document.getElementById('btn-reg-submit');
+    if (nb) nb.innerHTML = '<span>REGISTRAR ESTUDIANTE →</span>';
+  });
+}
+
+// ══════════════════════════════════════════════
+// BUSCAR ESTUDIANTE
+// ══════════════════════════════════════════════
+function buscarEstudiante(prefix) {
+  const q = document.getElementById(prefix+'-busqueda').value.trim();
+  if (!q) { showToast('INGRESA UN TÉRMINO DE BÚSQUEDA.', 'error'); return; }
+  showToast('BUSCANDO...', 'info');
+
+  enviarDatos({ accion:'buscar', query:q }, res => {
+    if (!res.encontrado) {
+      showToast('NO SE ENCONTRÓ NINGÚN ESTUDIANTE.', 'error');
+      document.getElementById(prefix+'-resultado').classList.remove('show'); return;
+    }
+    const e = res.estudiante;
+    document.getElementById(prefix+'-resultado-nombre').textContent = `${e.apellidos}, ${e.nombre}`;
+    document.getElementById(prefix+'-resultado-info').textContent =
+      `N° ${e.numero}  ·  DOC: ${e.documento}  ·  GRUPO: ${e.grupo}`;
+    document.getElementById(prefix+'-resultado').classList.add('show');
+    if (prefix==='act') cargarActualizar(e);
+    if (prefix==='ret') cargarRetirado(e);
+    showToast(`✓ ENCONTRADO: ${e.nombre} ${e.apellidos}`, 'ok');
+  });
+}
+
+function cargarActualizar(e) {
+  ['numero','apellidos','nombre','codigo','documento','email','contacto','promedio'].forEach(f => {
+    const el = document.getElementById('act-'+f);
+    if (el) el.value = e[f] || '';
+  });
+  setSelectVal('act-semestre', e.semestre);
+  setSelectVal('act-cargo', e.cargo);
+  document.getElementById('act-sede').value = e.sede || '';
+  filtrarGrupos('act');
+  setTimeout(() => {
+    document.getElementById('act-grupo').value = e.grupo || '';
+    setSelectVal('act-programa', e.programa);
+  }, 80);
+}
+
+function cargarRetirado(e) {
+  ['numero','documento','apellidos','nombre','sede','grupo'].forEach(f => {
+    const el = document.getElementById('ret-'+f);
+    if (el) el.value = e[f] || '';
+  });
+  window._retEstudiante = e;
+}
+
+// ══════════════════════════════════════════════
+// SUBMIT ACTUALIZAR
+// ══════════════════════════════════════════════
+function submitActualizar() {
+  const numero = document.getElementById('act-numero').value;
+  if (!numero) { showToast('PRIMERO BUSCA UN ESTUDIANTE.', 'error'); return; }
+
+  enviarDatos({
+    accion:    'actualizar',
+    numero,
+    sede:      may(document.getElementById('act-sede').value),
+    grupo:     may(document.getElementById('act-grupo').value),
+    apellidos: may(document.getElementById('act-apellidos').value.trim()),
+    nombre:    may(document.getElementById('act-nombre').value.trim()),
+    codigo:    document.getElementById('act-codigo').value.trim(),
+    documento: document.getElementById('act-documento').value.trim(),
+    programa:  may(getProgramaValue('act')),
+    promedio:  document.getElementById('act-promedio').value.trim(),
+    semestre:  document.getElementById('act-semestre').value,
+    cargo:     may(document.getElementById('act-cargo').value),
+    email:     document.getElementById('act-email').value.trim(),
+    contacto:  document.getElementById('act-contacto').value.trim()
+  }, () => {
+    showToast(`✓ REGISTRO N° ${numero} ACTUALIZADO CORRECTAMENTE.`, 'ok');
+    resetPanel('act');
+    const nb = document.getElementById('btn-act-submit');
+    if (nb) nb.innerHTML = '<span>GUARDAR CAMBIOS →</span>';
+  });
+}
+
+// ══════════════════════════════════════════════
+// SUBMIT RETIRADO
+// ══════════════════════════════════════════════
+function submitRetirado() {
+  const est    = window._retEstudiante;
+  const motivo = document.getElementById('ret-motivo').value;
+  if (!est)    { showToast('PRIMERO BUSCA UN ESTUDIANTE.', 'error'); return; }
+  if (!motivo) { showToast('SELECCIONA EL MOTIVO DEL RETIRO.', 'error'); return; }
+  if (!confirm(`¿CONFIRMAS EL RETIRO DE ${est.nombre} ${est.apellidos} DEL GRUPO "${est.grupo}"?`)) return;
+
+  enviarDatos({
+    accion:      'retirado',
+    numero:      est.numero,
+    apellidos:   may(est.apellidos),
+    nombre:      may(est.nombre),
+    documento:   est.documento,
+    sede:        may(est.sede),
+    grupo:       may(est.grupo),
+    motivo:      may(motivo),
+    fechaRetiro: new Date().toLocaleDateString('es-CO')
+  }, () => {
+    showToast(`✓ ${est.nombre} ${est.apellidos} RETIRADO Y ENVIADO AL HISTORIAL.`, 'ok');
+    resetPanel('ret');
+    window._retEstudiante = null;
+    const nb = document.getElementById('btn-ret-submit');
+    if (nb) nb.innerHTML = '<span>CONFIRMAR RETIRO →</span>';
+  });
+}
+
+// ══════════════════════════════════════════════
+// RESET PANEL
+// ══════════════════════════════════════════════
+function resetPanel(prefix) {
+  document.querySelectorAll('[id^="'+prefix+'-"]').forEach(el => {
+    if (el.readOnly) return;
+    if (el.tagName==='SELECT') el.value='';
+    else if (el.tagName==='INPUT') el.value='';
+  });
+  const res = document.getElementById(prefix+'-resultado');
+  if (res) res.classList.remove('show');
+  const busq = document.getElementById(prefix+'-busqueda');
+  if (busq) busq.value='';
+  const ow = document.getElementById(prefix+'-otro-wrap');
+  if (ow) ow.classList.remove('show');
+  if (prefix==='reg'||prefix==='act')
+    document.getElementById(prefix+'-grupo').innerHTML='<option value="">— SELECCIONE EL GRUPO —</option>';
+}
+</script>
+</body>
+</html>
